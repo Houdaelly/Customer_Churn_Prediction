@@ -38,10 +38,9 @@
 }
 [role="option"]:hover, [role="option"]:hover * { background-color: #d3e2df !important; }
 
-/* slider, checkbox and result messages without color */
-[data-testid="stSlider"], [data-testid="stCheckbox"],
-[data-testid="stAlert"] { filter: grayscale(1) brightness(0.8); }
-[data-testid="stAlert"] { filter: grayscale(1); }
+/* slider and checkbox without color */
+[data-testid="stSlider"], [data-testid="stCheckbox"]
+{ filter: grayscale(1) brightness(0.8); }
 
 /* button */
 .stApp [data-testid="stButton"] button {
@@ -101,3 +100,15 @@
 .stApp [data-testid="stSidebarContent"] { background: #12403e !important; border-right: 0; }
 .stApp [data-testid="stSidebar"] :is(h1, h2, h3, p, strong, button),
 .stApp [data-testid="stSidebar"] [data-testid="stIconMaterial"] { color: #f3f7f6 !important; }
+
+/* result message: dark text on a light box */
+.stApp [data-testid="stAlertContainer"] {
+  background: #f3f7f6 !important;
+  border: 2px solid #12403e !important;
+  border-radius: 12px;
+}
+.stApp [data-testid="stAlertContainer"] * { background: transparent !important; color: #12403e !important; }
+
+/* progress bar in teal */
+.stApp [data-testid="stProgressBarTrack"] { background: #bdd0cd !important; height: 14px; border-radius: 99px; }
+.stApp [data-testid="stProgressBarTrack"] > div { background: #12403e !important; }
