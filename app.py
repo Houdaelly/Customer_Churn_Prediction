@@ -11,6 +11,8 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Customer Churn Predictor", page_icon="📉", layout="centered")
+st.markdown(f"<style>{(Path(__file__).parent / 'styles.css').read_text()}</style>",
+            unsafe_allow_html=True)
 
 MODEL_PATH = Path(__file__).parent / "churn_model.joblib"
 SERVICES = ["OnlineSecurity", "OnlineBackup", "DeviceProtection",
