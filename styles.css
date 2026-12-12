@@ -1,120 +1,103 @@
-/* Customer Churn Predictor - dark glass theme */
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap");
+/* Two colors: deep teal and pale mint-grey. */
+.stApp { color-scheme: light; }
+.stApp, [data-testid="stSidebar"], [data-testid="stSidebarContent"], header[data-testid="stHeader"] {
+  background: #e4ecea !important;
+}
+.stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp label, .stApp header button,
+[data-testid="stMetricValue"], [data-testid="stSidebar"] button, [data-testid="stSliderThumbValue"] {
+  color: #12403e !important;
+}
+[data-testid="stSidebar"] { border-right: 1px solid #bdd0cd; }
 
-/* ---------- background ---------- */
-.stApp {
-  background:
-    radial-gradient(900px 600px at 0% 0%, rgba(124, 58, 237, 0.45), transparent 60%),
-    radial-gradient(800px 600px at 100% 20%, rgba(6, 182, 212, 0.30), transparent 60%),
-    radial-gradient(900px 700px at 50% 100%, rgba(236, 72, 153, 0.22), transparent 60%),
-    #0b0a1f !important;
-  background-attachment: fixed !important;
-  color: #eef0ff;
-}
-.stApp, .stApp p, .stApp label, .stApp input, .stApp button, .stApp h1, .stApp h2, .stApp h3 {
-  font-family: "Outfit", system-ui, sans-serif !important;
-}
-header[data-testid="stHeader"] { background: transparent !important; }
-.stApp [data-testid="stMainBlockContainer"], .stApp .block-container {
-  max-width: 820px;
-  padding-top: 3rem;
-}
+/* layout */
+.stApp [data-testid="stMainBlockContainer"], .stApp .block-container { max-width: 720px; padding-top: 4rem; }
+.stApp h1 { font-size: clamp(1.7rem, 5vw, 2.2rem); font-weight: 600; }
+.stApp h3 { font-size: 1.1rem; font-weight: 600; margin-top: 2rem; }
 
-/* ---------- hero title ---------- */
-.stApp h1 {
-  text-align: center;
-  font-size: clamp(2.2rem, 7vw, 3.6rem) !important;
-  font-weight: 800 !important;
-  line-height: 1.1;
-  padding: 2.2rem 1.5rem !important;
-  border-radius: 28px;
-  background: linear-gradient(120deg, #7c3aed, #db2777 55%, #f97316);
-  box-shadow: 0 20px 60px rgba(219, 39, 119, 0.40);
-  color: #fff !important;
+/* select boxes and number inputs */
+[data-testid="stSelectbox"] div:not([data-testid="stWidgetLabel"] *),
+[data-testid="stNumberInput"] div:not([data-testid="stWidgetLabel"] *),
+[data-testid="stSelectbox"] input, [data-testid="stNumberInput"] input,
+[data-testid="stNumberInput"] button {
+  background-color: #f3f7f6 !important;
+  color: #12403e !important;
+  -webkit-text-fill-color: #12403e;
 }
-
-/* ---------- section headings ---------- */
-.stApp h3 {
-  font-weight: 700 !important;
-  margin-top: 1.5rem;
-  padding-left: 0.9rem !important;
-  border-left: 6px solid #22d3ee;
-  color: #fff !important;
-}
-
-/* ---------- glass panels ---------- */
-[data-testid="stHorizontalBlock"] {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 24px;
-  padding: 1.5rem;
-  backdrop-filter: blur(18px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-}
-
-/* ---------- inputs ---------- */
-[data-testid="stWidgetLabel"] p { color: #c7caf5 !important; font-weight: 500; }
-[data-baseweb="select"] > div,
+[data-testid="stSelectbox"] svg, [data-testid="stNumberInput"] svg { fill: #12403e; color: #12403e; }
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stSelectbox"] [role="group"],
 [data-testid="stNumberInputContainer"] {
-  background: rgba(11, 10, 31, 0.70) !important;
-  border: 1px solid rgba(167, 139, 250, 0.40) !important;
-  border-radius: 14px !important;
-}
-[data-baseweb="select"] > div:hover,
-[data-baseweb="select"] > div:focus-within,
-[data-testid="stNumberInputContainer"]:focus-within {
-  border-color: #22d3ee !important;
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+  border: 1px solid #9fbab7 !important;
+  border-radius: 8px !important;
 }
 
-/* ---------- predict button ---------- */
+/* opened dropdown list */
+[data-baseweb="popover"] *, [role="listbox"], [role="listbox"] * {
+  background-color: #f3f7f6 !important;
+  color: #12403e !important;
+}
+[role="option"]:hover, [role="option"]:hover * { background-color: #d3e2df !important; }
+
+/* slider, checkbox and result messages without color */
+[data-testid="stSlider"], [data-testid="stCheckbox"],
+[data-testid="stAlert"] { filter: grayscale(1) brightness(0.8); }
+[data-testid="stAlert"] { filter: grayscale(1); }
+
+/* button */
 .stApp [data-testid="stButton"] button {
   width: 100%;
-  min-height: 3.6rem;
+  min-height: 3rem;
   margin-top: 1rem;
-  border: 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #06b6d4, #7c3aed, #db2777);
-  box-shadow: 0 10px 32px rgba(124, 58, 237, 0.55);
-  color: #fff;
-  transition: transform 0.15s, filter 0.15s;
+  background: #12403e !important;
+  border: 1px solid #12403e !important;
+  border-radius: 8px;
 }
-.stApp [data-testid="stButton"] button p { font-size: 1.2rem; font-weight: 700; }
-.stApp [data-testid="stButton"] button:hover { transform: translateY(-2px); filter: brightness(1.15); }
-.stApp [data-testid="stButton"] button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.stApp [data-testid="stButton"] button p { color: #f3f7f6 !important; font-weight: 600; }
 
-/* ---------- result ---------- */
-[data-testid="stMetric"] {
-  text-align: center;
-  padding: 2rem 1rem;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(34, 211, 238, 0.45);
-  box-shadow: 0 0 40px rgba(34, 211, 238, 0.20);
-}
-[data-testid="stMetricLabel"] { justify-content: center; }
-[data-testid="stMetricValue"] {
-  font-size: clamp(3.5rem, 12vw, 5.5rem) !important;
-  font-weight: 800;
-  color: #fff !important;
-}
-[data-testid="stProgress"] [role="progressbar"] > div > div {
-  height: 14px !important;
-  border-radius: 99px;
-  overflow: hidden;
-}
-[data-testid="stProgress"] [role="progressbar"] > div > div > div { background-color: #22d3ee !important; }
-[data-testid="stAlertContainer"], [data-testid="stExpander"] details { border-radius: 18px !important; }
+[data-testid="stExpander"] details { background: #f3f7f6; border: 1px solid #9fbab7; }
 
-/* ---------- sidebar ---------- */
-[data-testid="stSidebar"] {
-  background: #121030 !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
+/* title banner with signal bars */
+.stApp h1 {
+  position: relative;
+  background: #12403e;
+  color: #f3f7f6 !important;
+  border-radius: 16px;
+  padding: 2.5rem 7rem 2.5rem 2rem !important;
+}
+.stApp h1::after {
+  --bar: linear-gradient(#f3f7f6, #f3f7f6);
+  content: "";
+  position: absolute;
+  right: 2rem;
+  top: calc(50% - 24px);
+  width: 54px;
+  height: 48px;
+  background:
+    var(--bar) 0 100% / 9px 25% no-repeat,
+    var(--bar) 15px 100% / 9px 50% no-repeat,
+    var(--bar) 30px 100% / 9px 75% no-repeat,
+    var(--bar) 45px 100% / 9px 100% no-repeat;
 }
 
-@media (max-width: 640px) {
-  [data-testid="stHorizontalBlock"] { padding: 1rem; }
+/* form panels */
+.stApp [data-testid="stMain"] [data-testid="stHorizontalBlock"] {
+  background: #f3f7f6;
+  border: 1px solid #bdd0cd;
+  border-top: 5px solid #12403e;
+  border-radius: 14px;
+  padding: 1.5rem;
 }
-@media (prefers-reduced-motion: reduce) {
-  .stApp * { transition: none !important; }
-}
+
+/* result */
+.stApp [data-testid="stMetric"] { background: #12403e; border-radius: 16px; padding: 1.75rem 2rem; }
+.stApp [data-testid="stMetric"] p,
+.stApp [data-testid="stMetricValue"] { color: #f3f7f6 !important; }
+.stApp [data-testid="stMetricValue"] { font-size: clamp(3rem, 10vw, 4.5rem); font-weight: 700; }
+[data-testid="stProgress"] [role="progressbar"] > div > div { height: 14px; border-radius: 99px; overflow: hidden; }
+[data-testid="stProgress"] [role="progressbar"] > div > div > div { background-color: #12403e !important; }
+
+/* dark sidebar, same teal as the title */
+.stApp [data-testid="stSidebar"],
+.stApp [data-testid="stSidebarContent"] { background: #12403e !important; border-right: 0; }
+.stApp [data-testid="stSidebar"] :is(h1, h2, h3, p, strong, button),
+.stApp [data-testid="stSidebar"] [data-testid="stIconMaterial"] { color: #f3f7f6 !important; }
